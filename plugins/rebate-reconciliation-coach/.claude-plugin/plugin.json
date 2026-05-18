@@ -1,0 +1,8 @@
+{
+  "name": "rebate-reconciliation-coach",
+  "version": "0.1.0",
+  "description": "Coaches HVAC and plumbing wholesale distributors through vendor rebate reconciliation — identifying enrolled programs, computing earned vs. received, surfacing leakage, and drafting collaborative claim language. Paste program terms and accruals, get a one-shot reconciliation the user can act on manually.",
+  "author": {
+    "name": "Tenexity"
+  }
+}

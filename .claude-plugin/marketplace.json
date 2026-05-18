@@ -91,6 +91,28 @@
         "distributor",
         "erp"
       ]
+    },
+    {
+      "name": "rebate-reconciliation-coach",
+      "source": "./plugins/rebate-reconciliation-coach",
+      "description": "Coaches HVAC and plumbing wholesale distributors through vendor rebate reconciliation \u2014 identifying enrolled programs, computing earned vs. received, surfacing leakage, and drafting collaborative claim language. Paste program terms and accruals, get a one-shot reconciliation the user can act on manually.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Tenexity"
+      },
+      "category": "operations",
+      "tags": [
+        "rebates",
+        "spa",
+        "co-op",
+        "mdf",
+        "vendor-programs",
+        "reconciliation",
+        "hvac",
+        "plumbing",
+        "distributor",
+        "erp"
+      ]
     }
   ]
 }
