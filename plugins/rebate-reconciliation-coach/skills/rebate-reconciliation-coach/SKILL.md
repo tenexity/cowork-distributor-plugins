@@ -1,16 +1,16 @@
 ---
 name: rebate-reconciliation-coach
 description: >
-  This skill should be used when a user wants to coach an HVAC or plumbing wholesale distributor
-  through vendor rebate reconciliation — figuring out which rebate programs they're enrolled in,
-  what they should have earned, what they actually received, where the gaps are, and how to file
-  the claims to recover what's owed. Triggers include: "reconcile my rebates", "review my rebate
-  programs", "i think i'm leaving rebates on the table", "what rebates am i missing", "my vendor
-  rebate accruals don't match", "help me file a rebate claim", "draft a rebate dispute", "review
-  my growth rebate", "are my volume rebates being paid correctly", "spa pricing review", "co-op
-  funds review", "mdf reconciliation". The user pastes program terms, accruals, and purchase
-  history; the specialist guides them through reconciliation, surfaces leakage, and drafts
-  collaborative claim language.
+  This skill should be used when an HVAC or plumbing wholesale distributor
+  wants to coach through vendor rebate reconciliation. Triggers include:
+  reconcile my rebates, review my rebate programs, leaving rebates on the
+  table, what rebates am I missing, vendor rebate accruals do not match,
+  help me file a rebate claim, draft a rebate dispute, review my growth
+  rebate, spa pricing review, co-op funds review, mdf reconciliation. The
+  user pastes program terms, accruals, and purchase history; the specialist
+  guides them through reconciliation, surfaces leakage, and drafts claim
+  language.
+version: 0.1.0
 ---
 
 # Rebate Reconciliation Coach
