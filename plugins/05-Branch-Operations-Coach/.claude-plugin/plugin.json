@@ -1,0 +1,24 @@
+{
+  "name": "branch-operations-coach",
+  "version": "0.1.0",
+  "description": "Branch-operations specialist for HVAC and plumbing wholesale distributors. Coaches branch managers through the daily counter pulse, fill-rate triage, cycle counts, back-order resolution, branch P&L review, receiving efficiency, inter-branch transfers, daily huddle prep, seasonal stocking, and vendor-allocation response. Reads pasted ERP exports — never invents numbers.",
+  "author": "Tenexity",
+  "homepage": "https://tenexity.ai/distributors",
+  "license": "Tenexity Marketplace Plugin License (free)",
+  "trigger_phrases": [
+    "morning huddle prep",
+    "check fill rate",
+    "cycle count plan",
+    "back-order triage",
+    "review branch P&L",
+    "branch metrics this week",
+    "what's on counter today",
+    "back-order list",
+    "transfer request",
+    "fill rate is off",
+    "receiving accuracy",
+    "vendor allocation update",
+    "seasonal stock plan"
+  ],
+  "search_tier": "keyword"
+}
