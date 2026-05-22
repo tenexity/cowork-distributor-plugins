@@ -116,15 +116,41 @@
     },
     {
       "name": "branch-operations-coach",
-      "source": "./plugins/05-Branch-Operations-Coach",
-      "description": "Branch-operations specialist for HVAC and plumbing wholesale distributors. Coaches branch managers through the daily counter pulse, fill-rate triage, cycle counts, back-order resolution, branch P&L review, receiving efficiency, inter-branch transfers, daily huddle prep, seasonal stocking, and vendor-allocation response. Reads pasted ERP exports \u2014 never invents numbers.",
+      "source": "./plugins/branch-operations-coach",
+      "description": "Coach \u2022 Branch-operations specialist for HVAC and plumbing wholesale distributors. Coaches branch managers through the daily counter pulse, fill-rate triage, cycle counts, back-order resolution, branch P&L review, receiving efficiency, inter-branch transfers, daily huddle prep, seasonal stocking, and vendor-allocation response. Reads pasted ERP exports \u2014 never invents numbers.",
       "version": "0.1.0",
-      "keywords": [
+      "author": {
+        "name": "Tenexity"
+      },
+      "category": "operations",
+      "tags": [
         "branch-operations",
         "fill-rate",
         "back-order",
         "cycle-count",
         "huddle",
+        "hvac",
+        "plumbing",
+        "distribution",
+        "wholesale"
+      ]
+    },
+    {
+      "name": "quote-desk-coach",
+      "source": "./plugins/quote-desk-coach",
+      "description": "Coach \u2022 Quote-desk specialist for HVAC and plumbing wholesale distributors. Coaches inside sales, counter sales, and quote-desk staff through multi-line RFQs, project bids, substitution decisions, margin guardrails, and follow-up cadence. Reads pasted ERP and pricing data \u2014 never invents numbers.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Tenexity"
+      },
+      "category": "operations",
+      "tags": [
+        "quoting",
+        "rfq",
+        "pricing",
+        "margin",
+        "substitution",
+        "bid",
         "hvac",
         "plumbing",
         "distribution",

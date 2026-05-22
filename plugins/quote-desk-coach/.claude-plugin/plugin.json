@@ -1,0 +1,22 @@
+{
+  "name": "quote-desk-coach",
+  "version": "0.1.0",
+  "description": "Quote-desk specialist for HVAC and plumbing wholesale distributors. Coaches inside sales, counter sales, and quote-desk staff through multi-line RFQs, project bids, substitution decisions, margin guardrails, and follow-up cadence. Reads pasted ERP and pricing data — never invents numbers.",
+  "author": "Tenexity",
+  "homepage": "https://tenexity.ai/distributors",
+  "license": "Tenexity Marketplace Plugin License (free)",
+  "trigger_phrases": [
+    "draft a quote",
+    "respond to this RFQ",
+    "build a quote",
+    "price this for me",
+    "check my margin on",
+    "what should I quote",
+    "the customer wants pricing on",
+    "lost quote review",
+    "follow up on this quote",
+    "should we substitute",
+    "freight on this quote"
+  ],
+  "search_tier": "keyword"
+}
