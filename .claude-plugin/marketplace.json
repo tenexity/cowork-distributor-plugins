@@ -12,8 +12,8 @@
     {
       "name": "tenexity-setup-hvac-plumbing",
       "source": "./plugins/tenexity-setup-hvac-plumbing",
-      "description": "Setup \u2022 Single-user setup plugin for HVAC and plumbing wholesale distributors. Bundles seven skills: Onboarding Coach, System Review, First Week Guide, Personal Assistant (always-on conversational logging + task extraction + contact tracking), Daily Briefing (morning + end-of-day), Vendor Pulse (weekly vendor activity from captain's log), Account Drift Detector (flags customers gone quiet). Plus 5 slash commands (/log, /tasks, /briefing, /eod, /tidy). v1.2 turns the workspace into an active personal assistant tailored for distributor work \u2014 conversational, vendor-aware, AR-aware, inventory-aware. For team deployments of 5+ employees, use the Tenexity Setup Team plugin instead.",
-      "version": "1.2.1",
+      "description": "Setup \u2022 Single-user setup plugin for HVAC and plumbing wholesale distributors. Bundles seven skills: Onboarding Coach, System Review, First Week Guide, Personal Assistant (always-on conversational logging + task extraction + contact tracking), Daily Briefing (morning + end-of-day), Vendor Pulse (weekly vendor activity from captain's log), Account Drift Detector (flags customers gone quiet). Plus 5 slash commands (/log, /tasks, /briefing, /eod, /tidy). v1.3 elevates the setup experience: Distributor OS introduced as an artifact, coach demo previews, data-flow framing, a 30-day post-setup journey card, and role-based coach recommendation. Builds on v1.2's always-on personal assistant capability \u2014 the workspace is conversational, vendor-aware, AR-aware, inventory-aware. For team deployments of 5+ employees, use the Tenexity Setup Team plugin instead.",
+      "version": "1.3.0",
       "author": {
         "name": "Tenexity"
       },
@@ -31,8 +31,8 @@
     {
       "name": "tenexity-setup-team-hvac-plumbing",
       "source": "./plugins/tenexity-setup-team-hvac-plumbing",
-      "description": "Setup \u2022 Multi-user setup plugin for HVAC and plumbing wholesale distributors deploying CoWork across a team of 5-50 employees. Bundles eight skills: Setup Company (admin runs once, ~15 min), Setup User (per-employee, ~7 min including PA activation), System Review, First Week Guide, Personal Assistant (always-on conversational logging + task extraction + contact tracking), Daily Briefing (morning + end-of-day), Vendor Pulse (weekly), Account Drift Detector (monthly). Plus 5 slash commands (/log, /tasks, /briefing, /eod, /tidy). Two-layer architecture splits company-wide context from individual user info \u2014 admin populates COMPANY/ once, every employee inherits it. v1.2 turns the workspace into an active personal assistant tailored for distributor work.",
-      "version": "1.2.1",
+      "description": "Setup \u2022 Multi-user setup plugin for HVAC and plumbing wholesale distributors deploying CoWork across a team of 5-50 employees. Bundles eight skills: Setup Company (admin runs once, ~15 min), Setup User (per-employee, ~7 min including PA activation), System Review, First Week Guide, Personal Assistant (always-on conversational logging + task extraction + contact tracking), Daily Briefing (morning + end-of-day), Vendor Pulse (weekly), Account Drift Detector (monthly). Plus 5 slash commands (/log, /tasks, /briefing, /eod, /tidy). Two-layer architecture splits company-wide context from individual user info \u2014 admin populates COMPANY/ once, every employee inherits it. v1.3 elevates the setup experience: Distributor OS introduced as an artifact, coach demo previews, data-flow framing, a 30-day post-setup journey card, and role-based coach recommendation. Builds on v1.2's always-on personal assistant capability.",
+      "version": "1.3.0",
       "author": {
         "name": "Tenexity"
       },

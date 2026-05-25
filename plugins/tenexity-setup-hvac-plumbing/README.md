@@ -42,7 +42,7 @@ The other plugins in the [Tenexity marketplace](https://github.com/tenexity/cowo
 
 ## Why we ship setup as a plugin (not as a skill bundle in the scaffold)
 
-The CoWork for Distributors scaffold also ships the same three `.skill` files inside `RESOURCES/MY-SKILLS-INSTALL/` for offline installs. The plugin path is the recommended install method because:
+The CoWork for Distributors scaffold also ships the same three `.skill` files inside `RESOURCES/SKILLS-TO-INSTALL/` for offline installs. The plugin path is the recommended install method because:
 
 1. **No filesystem permission issues.** The plugin install pipeline pulls skills directly into Claude's managed skill area. The user's local file permissions, sandboxed app perms, and macOS TCC restrictions are all bypassed.
 2. **Updates ship via `git push`.** When we revise a skill, distributors who installed via the marketplace get the update on their next CoWork open. No need to re-download the scaffold.

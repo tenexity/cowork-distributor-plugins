@@ -69,7 +69,7 @@ If the files contain only the default archetype, start from Step 1. If they're p
 
 Before anything else, confirm the three CoWork for Distributors skills are installed. This runs regardless of how the user got here — whether first-run.md triggered it or the user said "set up my system".
 
-**How to check:** Look for the three .skill files in `RESOURCES/MY SKILLS/`:
+**How to check:** Look for the three .skill files in `RESOURCES/SKILLS-TO-INSTALL/`:
 - `onboarding-coach.skill`
 - `system-review.skill`
 - `first-week-guide.skill`
@@ -85,9 +85,9 @@ The user needs these installed in their CoWork skills (not just present as files
 **If yes:** Move to Step 1.
 
 **If "I'm not sure" or "No":** Use the present_files tool to show the three skills. Present all three at once:
-- RESOURCES/MY SKILLS/onboarding-coach.skill
-- RESOURCES/MY SKILLS/system-review.skill
-- RESOURCES/MY SKILLS/first-week-guide.skill
+- RESOURCES/SKILLS-TO-INSTALL/onboarding-coach.skill
+- RESOURCES/SKILLS-TO-INSTALL/system-review.skill
+- RESOURCES/SKILLS-TO-INSTALL/first-week-guide.skill
 
 Tell them: "Click **'Copy to your skills'** on each card:"
 
@@ -449,24 +449,302 @@ After saving, close the artifact step:
 
 > "Your [artifact name] is at `[full path]`. Use it before [next time it's relevant — vendor QBR, weekly review, AR triage]. Come back in your next session and we'll iterate. **This is the kind of thing this system does well — real work, in your voice, with your data.**"
 
-### Step 13: Next steps and handoff
+### Step 13: Open the Distributor OS — the activation moment
 
-Close the entire onboarding with a clear path forward. Use AskUserQuestion:
+This is the landing. The user has just spent ~20 minutes setting up the company layer, their voice, their priorities, their tools. Don't fade out with a list of options — open the cockpit, narrate it briefly, then offer three concrete first moves with the OS dashboard itself as CTA #1.
 
-"You're fully set up. Three things you can do now:"
+**Sub-step 13.1: Render the OS as a pinned artifact**
 
-- "Start the First Week Guide (5 guided wins, role-based — vendor email, AR review, customer quote, slow-mover report, QBR prep)"
-- "Jump straight into real work — I'm ready"
-- "Walk me through anything I might have missed"
+1. Read `RESOURCES/DISTRIBUTOR-OS/distributor-os.html` — the full file contents.
+2. Read `RESOURCES/DISTRIBUTOR-OS/README.md` — your reference for the tab tour and the "make it yours" sequence.
+3. Call the **`artifacts.create`** tool with `type: "text/html"`, `title: "Distributor OS"`, and `content` set to the HTML file content. This renders the OS in the right-side panel.
 
-**Mention Tenexity once, cleanly:**
+Then tell the user:
+
+> "That's your **Distributor OS** — the one screen your branch shows up in. Click the 📌 pin icon at the top of the artifact panel to keep it open. You'll come back to this every day; pinning it now means it's one click away.
+>
+> Take 30 seconds to scroll the eight tabs:
+>
+> - **Home** — today's three highest-leverage moves, branch performance, the overnight output feed
+> - **Today** — live calendar + prioritised inbox (lights up once you wire the Calendar + Email connectors)
+> - **Quote Desk** — open RFQs and quotes by stage, plus your work-area projects
+> - **Inventory** — dead stock, working capital tied up, reorder and seasonal alerts
+> - **Margin** — blended GM trend, category floor compliance
+> - **Vendors** — vendor scorecards, rebate programs, QBR cadence
+> - **Finance** — branch P&L trend, AR aging
+> - **Engine** — the seven scheduled tasks and five specialist coaches
+>
+> Right now every number is a dash. That's by design — the OS never invents a number. The coaches and scheduled tasks fill it as you use the platform.
+>
+> (One thing worth knowing for later: there's a **Setup tab** at the far right where you can rename the app for your company and relabel any tab. A 60-second pass on your own time.)"
+
+**Sub-step 13.2: Offer the demo preview — two options**
+
+AskUserQuestion: "Want to see what real output looks like? I can show you two different previews — pick either, both, or skip."
+
+- "**A. Demo seed data on your OS** — populates your current cockpit with realistic demo numbers in every tab so you can scroll it (~30 seconds to build)"
+- "**B. Live Margin Assessment build** — I build a Margin dashboard from sample data in front of you. Different artifact, shows what a coach session actually produces (~2 minutes to build)"
+- "Both A and B" — run them in sequence
+- "Neither — skip to the data flow conversation"
+
+**If A (or "both"):**
+
+1. Read `RESOURCES/DISTRIBUTOR-OS/distributor-os.html` and `RESOURCES/DISTRIBUTOR-OS/demo-seed-data.md`.
+2. Build a one-off HTML string by merging the demo seed data into the `DATA_BLOCK_START` … `DATA_BLOCK_END` region of the OS HTML. Do NOT overwrite the real `distributor-os.html` file on disk.
+3. Call `artifacts.create` with `type: "text/html"`, `title: "Distributor OS — Demo Preview"`, and `content` set to the merged HTML. This creates a separate artifact next to the real OS.
+
+Tell the user:
+
+> "This preview is a one-off render — your real `distributor-os.html` file on disk is untouched. Scroll through it, then close the artifact when you're done.
+>
+> **If you want to wipe the demo data out of the workspace entirely**: the seed file is at `RESOURCES/DISTRIBUTOR-OS/demo-seed-data.md` — you can delete it. The OS doesn't need it to function. Or leave it; it doesn't ship into your real OS unless you ask for another preview. Either way, your real OS file is unchanged."
+
+**If B (or "both"):**
+
+1. Read `RESOURCES/ARTIFACT-PROMPTS/margin-assessment.md` — the full Margin Coach build prompt.
+2. Run the prompt against sample data (you can use generated example data based on common distributor patterns — branch list, category mix, override patterns, etc. — or use any sample data the user offers). The prompt itself handles the conversational flow; honor its three short context questions but seed reasonable defaults so the build completes in ~2 minutes.
+3. The prompt will instruct you to produce an interactive HTML dashboard. Call `artifacts.create` with `type: "text/html"`, `title: "Margin Assessment Dashboard — Demo Build"`, and the dashboard HTML as content.
+
+Tell the user:
+
+> "That's the Margin Assessment dashboard — five sections that the Margin Coach produces in a real session. This build used sample data so you could see the artifact's shape. When you have a real sales-with-cost export, run it again with `build the margin assessment dashboard` and you'll get the same artifact with your numbers.
+>
+> Note: this artifact is separate from your Distributor OS — it's a one-shot dashboard for a specific analysis. The OS is your daily cockpit; the live artifacts are one-shot deep dives."
+
+**Sub-step 13.2a: Real data flow — what it takes**
+
+This is the honest framing the user needs *before* the coach recommendation. The OS becomes useful when real data flows into it. That takes more than 2 minutes. Don't gloss over that — name it.
+
+Tell the user:
+
+> "Before we pick a first move, one thing worth being clear about: the OS becomes useful when real data flows into it, and that takes more than 2 minutes. Three levels:
+>
+> **Level 1 — Make it yours** *(2 minutes).* Pin the artifact, rename the app and relabel tabs via the Setup tab. Cosmetic — the OS still shows dashes until data flows.
+>
+> **Level 2 — Connect what's free** *(30–60 minutes when you have data ready).* Wire the Calendar and Email connectors for the Today tab. Run your first coach session against a pasted ERP export — that fills the matching tab. Gets real numbers on at least one tab.
+>
+> **Level 3 — Wire directly to your ERP** *(Tenexity-built pilot).* An MCP server connects P21 / Eclipse / Infor / other directly to the OS. The OS refreshes on a schedule with no paste, no manual work. This is where most distributors land eventually — Tenexity builds it as a paid engagement."
+
+Then AskUserQuestion: "How would you like to handle the data setup?"
+
+- **A. Add 'set up my OS data' to my task list** *(recommended)* — most people need to gather exports and connector account info first
+- **B. Start the Level 2 setup right now** — only pick this if you already have an ERP export and connector accounts ready
+- **C. Contact Tenexity about the Level 3 pilot** — 20-minute conversation, no pitch deck
+- **D. Skip for now** — leave the OS pinned, fill it via daily use, come back to data setup later
+
+**If A — add to task list and memory:**
+
+1. Write `WORK AREAS/Admin-PA/distributor-os-setup-project/project-brief.md` with this content (substitute `[date]` for today and `[recommended-coach]` for the role-matched coach name from sub-step 13.3 below):
+
+   ```markdown
+   # Project: Set up my Distributor OS data flow
+
+   **Opened:** [date]
+   **Status:** Active — data collection in progress
+   **Trigger to resume:** Say "set up my OS (Operating System) data" in any session
+
+   ## Why this project exists
+
+   The Distributor OS is the cockpit. Right now it shows dashes — by design.
+   This project is the work to make it show real numbers from my actual business.
+
+   ## The three levels — pick what fits where you are
+
+   - **Level 1 — Make it yours.** Pin the OS artifact. Rename the app and relabel
+     tabs via the Setup tab. Done in 2 minutes. (Probably already done.)
+   - **Level 2 — Connect what's free.** Wire the Calendar and Email connectors
+     for the Today tab. Run a coach session against a pasted ERP export — that
+     fills the coach's tab. Repeat per tab as you have data.
+   - **Level 3 — Wire directly to your ERP.** Tenexity-built MCP server connects
+     P21 / Eclipse / Infor / other directly to the OS. Refreshes on a schedule
+     without paste. Paid pilot. Book a conversation:
+     https://calendly.com/graham-tenexity/quick-chat
+
+   ## Data-collection checklist (Level 2)
+
+   Gather these before you say "set up my OS (Operating System) data" to start
+   the walkthrough:
+
+   - [ ] An ERP export matching the recommended coach ([recommended-coach])
+   - [ ] Google Workspace or Microsoft 365 account ready to connect for the
+     Calendar and Email connectors
+   - [ ] List of branch names and codes (so the OS labels stay consistent
+     across tabs)
+   - [ ] Top 5 vendors with rebate programs (for the Vendors tab)
+   - [ ] Top 25 customers list (for the Quote Desk tab, if you don't already
+     keep one)
+
+   ## Notes
+
+   Add notes here as you gather things. When you're ready, say
+   "set up my OS (Operating System) data" in any session and the system will
+   walk you through Level 2.
+   ```
+
+2. Append to the user's memory file:
+
+   > `[YYYY-MM-DD] Distributor OS data setup deferred to task — project brief at WORK AREAS/Admin-PA/distributor-os-setup-project/project-brief.md. Personal Assistant should surface this in future sessions until the user runs "set up my OS (Operating System) data" or explicitly dismisses it.`
+
+3. Tell the user:
+
+   > "Done. I've added a project brief at `WORK AREAS/Admin-PA/distributor-os-setup-project/project-brief.md` with the data-collection checklist. When you've gathered the exports and connector accounts, say **'set up my OS (Operating System) data'** in any session and I'll walk you through the Level 2 setup. The Personal Assistant will bring this back up periodically so it doesn't drift."
+
+**If B — start Level 2 now:**
+
+> "Good — let's start. To run Level 2 you'll need an ERP export matching your role's recommended coach, plus a Google Workspace or Microsoft 365 account ready to connect. If you have those handy, say **'set up my OS (Operating System) data'** and I'll walk you through it. If not, switch to option A and come back when you've gathered them."
+
+(The actual Level 2 walkthrough skill — triggered by "set up my OS (Operating System) data" — is a separate skill to be built. For now, route this to a placeholder confirming the trigger.)
+
+**If C — contact Tenexity about Level 3:**
+
+> "Book 20 minutes at https://calendly.com/graham-tenexity/quick-chat. No pitch deck — a conversation about what the MCP-to-ERP pilot looks like for your specific stack. I'll log this in your memory so we know you're evaluating the paid pilot."
+
+Append to memory:
+
+> `[YYYY-MM-DD] User asked about Level 3 Distributor OS pilot (Tenexity MCP-to-ERP). Calendly link shared.`
+
+**If D — skip for now:**
+
+> "Okay — the OS stays pinned. Fill it via daily use; the dashes turn into numbers as coaches run. When you're ready for real data flow, say 'set up my OS (Operating System) data' or just ask me about the three levels again."
+
+Append to memory:
+
+> `[YYYY-MM-DD] User deferred Distributor OS data setup entirely. Not in task list.`
+
+**Sub-step 13.3: Personalized coach recommendation**
+
+Read the user's role from `ABOUT ME/about-me.md` (or wherever this single-user variant stores role) and their pain points from Step 6 (priorities). Match the role against this mapping:
+
+| If user role contains… | Recommend coach | Fills tab |
+|---|---|---|
+| sales, quote desk, counter, inside sales | **Quote Desk Coach** | Quote Desk |
+| controller, AR, credit, finance | **Rebate Reconciliation Coach** | Vendors |
+| branch manager | **Branch Operations Coach** | Home / Today |
+| purchasing, inventory | **Inventory Optimisation Coach** | Inventory |
+| GM, owner, exec | **Margin Optimisation Coach** | Margin |
+| (anything else, or multi-role) | **Margin Optimisation Coach** | Margin |
+
+Quote the user's own top pain back at them, verbatim from Step 6's capture, and tie it to the recommended coach:
+
+> "You told me **'[their top pain, quoted exactly]'**. The coach that lands hardest on that is the **[Coach Name]** — it'll fill the **[Tab Name]** tab the next time it runs."
+
+**Sub-step 13.4: Three ways to start, with the OS as CTA #1**
+
+Present the three CTAs. The OS dashboard is CTA #1 — it has the most impact once set up. Coach install is #2. First Week Guide is #3 (it's the longer time commitment, so it sits last).
+
+> **Pick how you want to start:**
+>
+> **1️⃣ Make your OS yours** *(2 minutes — cosmetic only; real data setup is covered in step 13.2a above)*
+>    Pin the artifact (📌 icon), optionally rename the app and relabel tabs from the Setup tab. This makes the cockpit visually yours. The dashes stay until data flows — that's the work in step 13.2a, not here.
+>    *Just pin the artifact and you're done with this CTA.*
+>
+> **2️⃣ Install the [Coach Name] Coach** *(~30 seconds + a coach session)*
+>    Fills the [Tab Name] tab next time it runs. The fastest way to get real numbers on your OS.
+>    *Say "install [coach name] coach"*
+>
+> **3️⃣ Start the First Week Guide** *(Day 1 is 25 minutes — a real vendor email)*
+>    Five days of guided distributor scenarios that produce real output you keep. Fills Today, Quote Desk, and Vendors tabs across the week.
+>    *Say "start the first week guide"*
+>
+> **Or explore first:**
+>
+> - **Prompting Cookbook** → `RESOURCES/GUIDES/cookbook-prompts.md` — how to talk to the system
+> - **Good Practices Guide** → `RESOURCES/GUIDES/good-practice-guide.md` — what good output looks like
+> - **[Role-matched template]** → `RESOURCES/TEMPLATES/[template-file].md` — see what Tenexity-quality work looks like for your role
+>
+> **And one cadence worth setting now:** say **'schedule morning briefing'** to have tomorrow morning's briefing land on the Home tab at 8 a.m.
+
+Use AskUserQuestion to capture the choice. Whichever they pick, route immediately into that flow.
+
+Role-matched template suggestions (for the explore tier):
+
+| Role | Template |
+|---|---|
+| sales / quote desk / counter | Customer quote template (`customer-quote-template.md`) |
+| controller / AR / credit / finance | AR collection matrix (`ar-collection-matrix-template.md`) |
+| branch manager | Branch dashboard (`branch-dashboard-template.md`) |
+| purchasing / inventory | SKU rationalisation (`sku-rationalisation-template.md`) |
+| GM / owner / exec | QBR one-pager (`qbr-one-pager-template.md`) |
+| (anything else) | Weekly review (`weekly-review-template.md`) |
+
+**Sub-step 13.4a: Write the 30-day journey card**
+
+Whichever path the user picks from the three CTAs (or even if they skip), write a 30-day roadmap to the workspace they can come back to anytime. This gives setup completion a *durable* artifact, not just a moment.
+
+Write `WORK AREAS/Admin-PA/welcome-30-day-journey.md` with the template below. Substitute the bracketed placeholders using what you know from the user's setup (name, role, recommended coach from sub-step 13.3, recommended template, first-move CTA they picked, date):
+
+```markdown
+# Your first 30 days with the Distributor OS
+
+**Started:** [today's date in YYYY-MM-DD]
+**Role:** [user's role from about-me.md]
+**First move you picked:** [the CTA they chose — "Make your OS yours" / "Install [Coach Name]" / "Start the First Week Guide" / something else]
+
+This card is your roadmap for the next four weeks. Open it anytime; it doesn't move. The Personal Assistant may surface it in morning briefings if you've drifted off-pace, but you set the pace — not the system.
+
+---
+
+## Week 1 — Land it
+
+**Goal:** Feel the system running. One concrete piece of real output in your hands by Friday.
+
+- **Day 1 (today):** [if FWG picked: "Day 1 of the First Week Guide — the vendor email you mentioned in setup. 25 minutes."] [if coach install picked: "Run your first [Coach Name] session against a real export. The coach will walk you through what to paste."] [if Make-OS-yours picked: "Pin your OS, rename via the Setup tab, read through the eight tabs. Save the coach install for Day 2."]
+- **Day 2:** [the move they didn't pick on Day 1 from the other two CTAs]
+- **Day 3:** Schedule the Morning Briefing if you haven't yet — say `schedule morning briefing`. Tomorrow at 8 a.m. you'll have your first briefing waiting on the Home tab.
+- **Day 4:** Open the [recommended template from the explore tier] — `RESOURCES/TEMPLATES/[template-file].md`. Adapt one section to a real situation you're facing this week.
+- **Day 5:** Reflect — what's on your OS now that wasn't there Monday? Even one filled tab is the system working.
+
+## Week 2 — Establish rhythm
+
+**Goal:** The scheduled tasks become part of your morning. Real data on at least two OS tabs.
+
+- Run your installed coach again with a fresh export. Notice what the second session catches that the first didn't.
+- Wire the Calendar + Email connectors if you haven't (Today tab depends on them).
+- [If the user picked Route A on the data-flow sub-step: "Review your project brief at `WORK AREAS/Admin-PA/distributor-os-setup-project/project-brief.md`. Gather the data-collection checklist items. When ready, say 'set up my OS (Operating System) data' to start the Level 2 walkthrough."]
+
+## Week 3 — Expand
+
+**Goal:** A second coach in play. A live artifact built from your real data.
+
+- Install a second coach. For your role, the natural next-coach is: [second-best coach based on role — Quote Desk roles add Margin; GMs add Inventory; etc.]
+- Build a live artifact from real data: say `build the margin assessment dashboard` (or `build the demand planning dashboard`) and paste a real export. The dashboards are one-shot deep dives — different from your daily OS cockpit.
+- Run the monthly System Review if it's been ~30 days since setup — say `review my system`. Catches drift, surfaces patterns.
+
+## Week 4 — Decide the path forward
+
+**Goal:** Honest read on what's working and what's next.
+
+- The OS now reflects four weeks of use. Which tabs filled? Which stayed empty?
+- Is the paste workflow sustainable, or are you ready for Level 3 (the Tenexity MCP-to-ERP pilot)? If yes: book 20 minutes at https://calendly.com/graham-tenexity/quick-chat.
+- Anything in your `WORK AREAS/` worth promoting to a recurring project? Run a System Review to catch what's accumulating.
+
+---
+
+## Where to come back to
+
+- **This card:** `WORK AREAS/Admin-PA/welcome-30-day-journey.md`
+- **Your OS cockpit:** `RESOURCES/DISTRIBUTOR-OS/distributor-os.html` (pin it once, open it daily)
+- **The Prompting Cookbook:** `RESOURCES/GUIDES/cookbook-prompts.md` — when you don't know how to ask
+- **The Good Practices Guide:** `RESOURCES/GUIDES/good-practice-guide.md` — when something feels off
+- **Your deferred OS data setup** *(if you picked Route A on the data-flow question)*: `WORK AREAS/Admin-PA/distributor-os-setup-project/project-brief.md`
+
+The system gets sharper the more you use it. Show up; it'll meet you.
+```
+
+After writing the file, tell the user briefly:
+
+> "I've saved a 30-day journey card at `WORK AREAS/Admin-PA/welcome-30-day-journey.md` — a week-by-week roadmap based on the move you picked. It's yours; open it anytime. The Personal Assistant may surface it in morning briefings if it notices you've drifted off-pace, but you set the pace."
+
+**Sub-step 13.5: Mention Tenexity once, cleanly:**
 
 "One more thing before you go. CoWork for Distributors is built by Tenexity — we help HVAC and plumbing wholesalers deploy AI for inventory, pricing, vendor ops, and sales. The scaffold you just set up is free and yours to keep. If any of the pain points you flagged in Step 6 are costing you real margin and you want to hear what a paid pilot looks like, we're easy to reach:
 
 - Book 20 minutes: https://calendly.com/graham-tenexity/quick-chat
 - Email: cowork@tenexity.ai
 
-No pitch decks, no pressure. Now — what's next?"
+No pitch decks, no pressure."
+
+**Sub-step 13.6: Mark setup complete**
 
 Then mark the first-run trigger file as complete by **overwriting** `ABOUT ME/first-run.md` with a one-paragraph completion marker. Do NOT try to delete the file — CoWork's chat-side filesystem sandbox blocks file deletion in the workspace, but it allows overwriting existing files (which is how you wrote to about-me.md, voice-profile.md, etc. earlier in this skill).
 

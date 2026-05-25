@@ -33,14 +33,14 @@ Built on three top-level folders and one settings file. Each has a specific job.
 Inside each area, projects live as subfolders (always ending with `-project`). Each project has a brief, memory log, and outputs/ folder.
 
 **RESOURCES/** contains reference material and tools:
-- `MY SKILLS/` — the Onboarding Coach, System Review, and First Week Guide
+- `SKILLS-TO-INSTALL/` — the Onboarding Coach, System Review, and First Week Guide
 - `PLUGINS/` — the Specialist Sub-Agent Builder and Personal Assistant
 - `TEMPLATES/` — quote templates, vendor scorecards, QBR one-pagers, SKU rationalisation, price-increase letters, weekly reviews, decision docs, emails, invoices
 - `GUIDES/` — the Prompting Cookbook, CASA Framework Guide, Good Practice Guide
 
 ## Skills vs plugins
 
-**Skills** handle specific tasks (running a dead-stock analysis, generating a QBR one-pager, drafting an email). Built-in CoWork skills trigger automatically. Custom skills live in `RESOURCES/MY SKILLS/`.
+**Skills** handle specific tasks (running a dead-stock analysis, generating a QBR one-pager, drafting an email). Built-in CoWork skills trigger automatically. Custom skills live in `RESOURCES/SKILLS-TO-INSTALL/`.
 
 **Plugins** are specialist agents with deep domain knowledge. A rebate specialist doesn't just track numbers — it knows the SPA/POA structure of each manufacturer, the typical threshold gotchas, and your buying-group program. A quote desk assistant doesn't just respond — it knows your margin guardrails, your substitution rules, and your customer's carry list.
 

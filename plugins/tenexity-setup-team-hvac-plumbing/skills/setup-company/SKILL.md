@@ -137,15 +137,106 @@ Capture the cadences and current major projects. Writes to "Operational rhythm" 
 1. **Operational rhythm.** "What's the daily, weekly, monthly, quarterly, and annual rhythm at your company? What recurring meetings or reviews matter?" Confirm defaults or override.
 2. **Current major initiatives.** "What 3-5 company-wide projects or pushes are active right now or coming in the next quarter? Spring HVAC prep, an annual line review, a new branch opening — that kind of thing."
 
-### Step 8: Wrap and handoff
+### Step 8: Open the Distributor OS, then hand off to Setup User
 
-Confirm the COMPANY layer is set, then route into Setup User for the admin's own personal layer.
+Confirm the COMPANY layer is set, give the admin a 30-second look at the cockpit their team will be using, then route into Setup User for the admin's own personal layer.
+
+**Sub-step 8.1: Confirm the company layer**
 
 > "The company layer is set. Four files in `ABOUT ME/COMPANY/` now describe the business — your employees will inherit all of this when they run their individual setups. Quick sanity check: anything I missed or got wrong?"
 
-Walk through any corrections, then:
+Walk through any corrections.
 
-> "Now let's do your individual layer — it's about 5 minutes. Say **'set up my profile'** and the Setup User skill takes over."
+**Sub-step 8.2: Open the Distributor OS as a pinned artifact**
+
+1. Read `RESOURCES/DISTRIBUTOR-OS/distributor-os.html` — the full file contents.
+2. Read `RESOURCES/DISTRIBUTOR-OS/README.md` — your reference for the tour copy.
+3. Call the **`artifacts.create`** tool with `type: "text/html"`, `title: "Distributor OS"`, and `content` set to the HTML file content.
+
+Then tell the admin:
+
+> "Before we move on to your personal setup, take 30 seconds with this. That's your **Distributor OS** — the one screen the whole branch shows up in. Eight tabs (Home, Today, Quote Desk, Inventory, Margin, Vendors, Finance, Engine) plus a Setup tab on the right.
+>
+> Right now every number is a dash. That's by design — the OS never invents a number; the coaches and scheduled tasks fill it over time. Pin it (📌 icon at the top of the artifact panel) so it stays one click away.
+>
+> Worth knowing for later: the **Setup tab** at the far right lets you rename the app and relabel every tab for your company. A 60-second pass when you have a quiet moment — your team will appreciate seeing your company name on it instead of 'Distributor OS' default."
+
+**Sub-step 8.3: Offer the demo previews (optional, admin variant)**
+
+AskUserQuestion: "Want a quick preview of what real output looks like before you go to your personal setup? Two options:"
+
+- "**A. Demo seed data on the OS** — populates your current cockpit with realistic demo numbers in every tab (~30 seconds)"
+- "**B. Live Margin Assessment build** — I build a Margin dashboard from sample data in front of you. Different artifact, shows what a coach session actually produces (~2 minutes)"
+- "Both" — run them in sequence
+- "Skip — let's go to my personal setup"
+
+**If A (or "both"):**
+
+1. Read `RESOURCES/DISTRIBUTOR-OS/distributor-os.html` and `RESOURCES/DISTRIBUTOR-OS/demo-seed-data.md`.
+2. Build a one-off HTML string by merging the demo seed data into the `DATA_BLOCK_START` … `DATA_BLOCK_END` region. Do NOT overwrite the real file.
+3. Call `artifacts.create` with `type: "text/html"`, `title: "Distributor OS — Demo Preview"`, and the merged HTML as content.
+
+Tell the admin:
+
+> "Preview is a one-off render — your real `distributor-os.html` file is untouched. Scroll through to see what a fully populated cockpit looks like, then close the artifact when you're done.
+>
+> **If you want to remove the demo data from the workspace entirely**: the seed file is at `RESOURCES/DISTRIBUTOR-OS/demo-seed-data.md` — you can delete it. The OS doesn't need it. Otherwise leave it; it never ships into your real OS unless someone explicitly asks for another preview."
+
+**If B (or "both"):**
+
+1. Read `RESOURCES/ARTIFACT-PROMPTS/margin-assessment.md` — the full Margin Coach build prompt.
+2. Run the prompt against sample data (use generated example data based on common distributor patterns — branch list, category mix, override patterns, etc.). Honor the prompt's three short context questions but seed reasonable defaults so the build completes in ~2 minutes.
+3. The prompt will instruct you to produce an interactive HTML dashboard. Call `artifacts.create` with `type: "text/html"`, `title: "Margin Assessment Dashboard — Demo Build"`, and the dashboard HTML as content.
+
+Tell the admin:
+
+> "That's the Margin Assessment dashboard — five sections that the Margin Coach produces in a real session. This build used sample data; once your team has real exports, they can run `build the margin assessment dashboard` and get the same artifact with real numbers. It's separate from the Distributor OS — the OS is the daily cockpit; live artifacts are one-shot deep dives for specific analyses."
+
+**Sub-step 8.3a: Real data flow — what it takes (admin variant)**
+
+The admin needs the honest framing too — they're the one who'll decide whether the company runs Level 2 or pursues a Level 3 pilot. Tell the admin:
+
+> "Before we go to your personal setup, one thing worth being clear about for the company: the OS becomes useful when real data flows into it, and that takes more than 2 minutes. Three levels:
+>
+> **Level 1 — Make it yours** *(2 minutes).* Pin the artifact, rename the app and relabel tabs via the Setup tab. Cosmetic — still shows dashes until data flows.
+>
+> **Level 2 — Connect what's free** *(30–60 minutes per employee).* Each employee wires the Calendar and Email connectors for their Today tab, then runs a coach session against a pasted ERP export. Distributed effort — each role fills the tab that matches them. Free.
+>
+> **Level 3 — Wire directly to your ERP** *(Tenexity-built pilot).* An MCP server connects P21 / Eclipse / Infor / other directly to the OS. The OS refreshes on a schedule with no paste, no manual work. Most distributors land here eventually. Tenexity builds it as a paid engagement."
+
+AskUserQuestion: "How would you like to handle data setup for the company?"
+
+- **A. Add 'set up my OS data' to my task list and tell employees to do the same** *(recommended)* — most teams need to gather exports and align on which tabs each role fills
+- **B. Book the Tenexity Level 3 pilot conversation now** — 20 minutes, no pitch deck
+- **C. Skip for now** — employees will see the same three-level question when they finish Setup User, and each can pick what works for them
+
+**If A:**
+
+1. Create the project brief at `WORK AREAS/Admin-PA/distributor-os-setup-project/project-brief.md` using the same template as the Setup User skill writes (admin variant — say "this project exists at the company level; each employee will see a parallel question in their own Setup User flow"). Include the data-collection checklist.
+
+2. Append to the admin's `ABOUT ME/USER/my-memory.md`:
+
+   > `[YYYY-MM-DD] (Admin) Distributor OS data setup deferred to task. Project brief at WORK AREAS/Admin-PA/distributor-os-setup-project/. Each employee will be asked the same question when they finish Setup User.`
+
+3. Tell the admin:
+
+   > "Project brief saved. When you've gathered the data and connector accounts, say **'set up my OS (Operating System) data'** in any session. I'll also surface this when your employees finish their own setup, so you can decide together which tabs get filled first."
+
+**If B:**
+
+> "Book 20 minutes: https://calendly.com/graham-tenexity/quick-chat. No pitch deck — a conversation about what the MCP-to-ERP pilot looks like for your specific stack and team size."
+
+Append to my-memory.md:
+
+> `[YYYY-MM-DD] (Admin) Asked about Tenexity Level 3 pilot (MCP-to-ERP). Calendly link shared.`
+
+**If C:**
+
+> "Okay — no task created at the company level. Each employee will see the same three-level question when they finish Setup User and can pick what works for them."
+
+**Sub-step 8.4: Hand off to Setup User**
+
+> "Now your individual layer — about 5 minutes. Say **'set up my profile'** and the Setup User skill takes over. When you finish there, you'll get a personalized starter pack — recommended coach by name, three ways to fill your OS, and a role-matched first move."
 
 **Mention Tenexity once at the end:**
 
