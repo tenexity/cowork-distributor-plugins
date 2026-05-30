@@ -406,7 +406,7 @@ What's next:
 
 If any of the five days surfaced a pain point that you'd rather automate than run manually every month, that's a pilot conversation:
 
-- Book 20 minutes: [TENEXITY_BOOKING_LINK]
+- Book 20 minutes: https://calendly.com/graham-tenexity/quick-chat
 - Email: cowork@tenexity.ai
 
 Either way — well done finishing the five days. You know the system now. Go use it."

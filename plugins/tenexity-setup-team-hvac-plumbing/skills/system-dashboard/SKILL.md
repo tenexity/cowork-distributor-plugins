@@ -72,7 +72,7 @@ Top to bottom:
 
 ### Tenexity design system
 
-Follow the design tokens from the scaffold's CLAUDE.md:
+Follow the design tokens from the scaffold's 2-CLAUDE.md:
 
 - **Background:** `#FFFFFF` light, `#0A0A0A` dark mode if the user has dark preference
 - **Text:** Tenexity navy `#002B5C` on light, near-white on dark

@@ -1,6 +1,6 @@
 # Tenexity Setup — HVAC & Plumbing Distributor
 
-**The setup plugin for [CoWork for Distributors](https://tenexity.ai/distributors).** Install this once and the three skills required to use the scaffold are available in every CoWork session.
+**The setup plugin for [CoWork for Distributors](https://tenexity.ai/distributors).** Install this once and the skills required to use the scaffold are available in every CoWork session.
 
 This plugin is the install path for setup. It is not an operational tool — once setup is complete, you'll rarely interact with it directly. The skills inside trigger on natural-language phrases like "set up my system" or "first week guide."
 
@@ -8,7 +8,7 @@ This plugin is the install path for setup. It is not an operational tool — onc
 
 ## What's inside
 
-Three bundled skills, one per phase of getting started:
+Core setup skills, one per phase of getting started (the plugin also bundles Personal Assistant, Daily Briefing, Vendor Pulse, and Account Drift Detector):
 
 ### Onboarding Coach (skill name: `setup-guide`)
 
@@ -46,7 +46,7 @@ The CoWork for Distributors scaffold also ships the same three `.skill` files in
 
 1. **No filesystem permission issues.** The plugin install pipeline pulls skills directly into Claude's managed skill area. The user's local file permissions, sandboxed app perms, and macOS TCC restrictions are all bypassed.
 2. **Updates ship via `git push`.** When we revise a skill, distributors who installed via the marketplace get the update on their next CoWork open. No need to re-download the scaffold.
-3. **One install, three skills.** Marketplace install loads all three skills in a single click. The loose-`.skill` path requires either three separate clicks or a working `present_files` flow, both of which are fragile across user environments.
+3. **One install, every skill.** Marketplace install loads every bundled skill in a single click. The loose-`.skill` path requires either three separate clicks or a working `present_files` flow, both of which are fragile across user environments.
 
 The loose `.skill` files in the scaffold remain available as a documented offline fallback for users who can't connect to the marketplace (corporate firewalls, offline machines, audit requirements).
 
@@ -64,7 +64,7 @@ In CoWork (the Claude desktop app), with the CoWork for Distributors scaffold se
    tenexity/cowork-distributor-plugins
    ```
 5. Once the marketplace loads, find **Tenexity Setup — HVAC & Plumbing Distributor** and click the **+** to install
-6. The three skills auto-load. Restart CoWork if any of them don't appear immediately.
+6. The skills auto-load. Restart CoWork if any of them don't appear immediately.
 7. Back in chat, say **"set up my system"** — the Onboarding Coach takes it from there.
 
 ---
@@ -79,4 +79,4 @@ In CoWork (the Claude desktop app), with the CoWork for Distributors scaffold se
 
 ## Version
 
-Tenexity Setup — HVAC & Plumbing Distributor v1.0.0 — April 2026
+Tenexity Setup — HVAC & Plumbing Distributor v1.3.0 — May 2026

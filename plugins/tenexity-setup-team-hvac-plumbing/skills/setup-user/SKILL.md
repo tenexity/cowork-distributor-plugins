@@ -310,11 +310,11 @@ Use the templates from `${CLAUDE_PLUGIN_ROOT}/reference/captains-log-format.md` 
 
 Tell the user one line: "PA file structure created in `WORK AREAS/Admin-PA/`. Logs, tasks, contacts, decisions, and inventory actions will all live there. **Per-user, not company-wide** — each employee's logs stay in their own workspace."
 
-#### 6b. PA rules already active — no CLAUDE.md edit needed
+#### 6b. PA rules already active — no 2-CLAUDE.md edit needed
 
-As of v1.2.1, the PA behavior rules are **pre-baked into the scaffold's `CLAUDE.md` file**. They become active automatically once the PA file structure exists at `WORK AREAS/Admin-PA/` (which you just created in 6a). **No CLAUDE.md edit. No re-paste required.**
+As of v1.2.1, the PA behavior rules are **pre-baked into the scaffold's `2-CLAUDE.md` file**. They become active automatically once the PA file structure exists at `WORK AREAS/Admin-PA/` (which you just created in 6a). **No 2-CLAUDE.md edit. No re-paste required.**
 
-If the user already pasted `CLAUDE.md` into Global Instructions when they first set up the workspace, the PA rules are loaded — they just become active now that the file structure exists.
+If the user already pasted `2-CLAUDE.md` into Global Instructions when they first set up the workspace, the PA rules are loaded — they just become active now that the file structure exists.
 
 Don't dwell on this. Confirm in one line: "PA rules are active." Move to 6c.
 

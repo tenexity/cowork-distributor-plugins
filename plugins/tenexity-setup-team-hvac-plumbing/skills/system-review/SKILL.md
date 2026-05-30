@@ -172,7 +172,7 @@ Your last dead-stock analysis in WORK AREAS/Inventory-Ops/ is from January 2026 
 
 **Option A (manual):** Set up a scheduled task that prompts you for an ERP export on the first Monday of each month. See scheduled-task-examples.md in the First Week Guide references.
 
-**Option B (automated):** Tenexity's Inventory Optimisation Coach pilot runs this from your ERP feed automatically — no pasting exports, and it connects dead-stock patterns across branches in ways a monthly manual review misses. Book 20 min: [TENEXITY_BOOKING_LINK] or cowork@tenexity.ai.
+**Option B (automated):** Tenexity's Inventory Optimisation Coach pilot runs this from your ERP feed automatically — no pasting exports, and it connects dead-stock patterns across branches in ways a monthly manual review misses. Book 20 min: https://calendly.com/graham-tenexity/quick-chat or cowork@tenexity.ai.
 
 Most distributors who miss dead-stock cadence have 3-6% of inventory value sitting dead. On a $10M inventory, that's $300-600K of working capital.
 ```
