@@ -23,7 +23,7 @@ At the very start of the skill, before Step 0, create the full task list:
 6. Your tools and ERP
 7. Pain points and priorities
 8. Memory seed
-9. Global instructions (CLAUDE.md)
+9. Global instructions (2-CLAUDE.md)
 10. Quality check
 11. Activate your Personal Assistant
 12. Set up additional scheduled tasks
@@ -221,19 +221,19 @@ Category: System change
 Customised ABOUT ME files for [Company name]: [X branches, revenue range, ERP name, top vendors]. Primary pain point flagged: [one domain from Step 6]. First Week Guide primed to start.
 ```
 
-### Step 8: Global instructions (CLAUDE.md)
+### Step 8: Global instructions (2-CLAUDE.md)
 
-The global instructions file (`CLAUDE.md` at the root of this folder) is pre-customised for distributors with a distributor-default WHO I AM section. It needs to be pasted into CoWork settings to take effect.
+The global instructions file (`2-CLAUDE.md` at the root of this folder) is pre-customised for distributors with a distributor-default WHO I AM section. It needs to be pasted into CoWork settings to take effect.
 
-Use AskUserQuestion: "Have you pasted CLAUDE.md into CoWork settings yet?" Options:
+Use AskUserQuestion: "Have you pasted 2-CLAUDE.md into CoWork settings yet?" Options:
 
 - "Yes, it's in settings"
 - "No, show me how"
 - "Not sure"
 
-**If no or not sure:** Walk them through it — click the gear/settings icon in CoWork, find Global Instructions, paste the full content of `CLAUDE.md`. New sessions will pick it up automatically.
+**If no or not sure:** Walk them through it — click the gear/settings icon in CoWork, find Global Instructions, paste the full content of `2-CLAUDE.md`. New sessions will pick it up automatically.
 
-**Small customisation:** Ask if they want to tweak the "WHO I AM" or "HOW I LIKE TO WORK" sections in CLAUDE.md with anything specific to their business. The distributor default is good — many users won't change it. If they do want to customise, edit the file and remind them they'll need to re-paste into settings.
+**Small customisation:** Ask if they want to tweak the "WHO I AM" or "HOW I LIKE TO WORK" sections in 2-CLAUDE.md with anything specific to their business. The distributor default is good — many users won't change it. If they do want to customise, edit the file and remind them they'll need to re-paste into settings.
 
 ### Step 9: Quality check
 
@@ -293,13 +293,13 @@ Use the templates from `${CLAUDE_PLUGIN_ROOT}/reference/captains-log-format.md` 
 
 Tell the user one line: "PA file structure created in `WORK AREAS/Admin-PA/`. Logs, tasks, contacts, decisions, and inventory actions will all live there."
 
-#### 10b. PA rules already active — no CLAUDE.md edit needed
+#### 10b. PA rules already active — no 2-CLAUDE.md edit needed
 
-As of v1.2.1, the PA behavior rules are **pre-baked into the scaffold's `CLAUDE.md` file**. They become active automatically once the PA file structure exists at `WORK AREAS/Admin-PA/` (which you just created in 10a). **No CLAUDE.md edit. No re-paste required.**
+As of v1.2.1, the PA behavior rules are **pre-baked into the scaffold's `2-CLAUDE.md` file**. They become active automatically once the PA file structure exists at `WORK AREAS/Admin-PA/` (which you just created in 10a). **No 2-CLAUDE.md edit. No re-paste required.**
 
-If the user already pasted `CLAUDE.md` into Global Instructions during Step 8, the PA rules are loaded — they just become active now that the file structure exists.
+If the user already pasted `2-CLAUDE.md` into Global Instructions during Step 8, the PA rules are loaded — they just become active now that the file structure exists.
 
-If the user hasn't completed Step 8 (rare), remind them they need to paste `CLAUDE.md` into Global Instructions for any of the system to work, including PA.
+If the user hasn't completed Step 8 (rare), remind them they need to paste `2-CLAUDE.md` into Global Instructions for any of the system to work, including PA.
 
 Don't dwell on this. Confirm in one line: "PA rules are active." Move to 10c.
 

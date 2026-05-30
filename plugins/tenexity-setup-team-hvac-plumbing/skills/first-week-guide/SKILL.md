@@ -406,7 +406,7 @@ What's next:
 
 If any of the five days surfaced a pain point that you'd rather automate than run manually every month, that's a pilot conversation:
 
-- Book 20 minutes: [TENEXITY_BOOKING_LINK]
+- Book 20 minutes: https://calendly.com/graham-tenexity/quick-chat
 - Email: cowork@tenexity.ai
 
 Either way — well done finishing the five days. You know the system now. Go use it."
@@ -417,4 +417,4 @@ Throughout all five days, write like a distributor-fluent colleague. Short parag
 
 Explain "why this works" in one line when the why isn't obvious. Otherwise let the work do the teaching.
 
-When the user's voice or writing rules aren't filled in (they skipped or rushed through onboarding), output won't sound like them. Flag it: "This is Claude's default voice, not yours — run 'set up my system' for the Onboarding Coach to customise your voice profile, and Day 1 gets 10x better."
+When the user's voice or writing rules aren't filled in (they skipped or rushed through onboarding), output won't sound like them. Flag it: "This is Claude's default voice, not yours — run 'set up the company' (admin) or 'set up my profile' to customise your voice — your COMPANY voice-and-writing-rules, plus any personal override — and Day 1 gets 10x better."

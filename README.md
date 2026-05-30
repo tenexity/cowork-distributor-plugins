@@ -26,8 +26,8 @@ Plugins are added here as they ship. Run `cat .claude-plugin/marketplace.json` f
 
 Shipping in v0.1:
 
-- **Tenexity Setup — HVAC & Plumbing Distributor** (single-user) — bundles three skills for solo distributors and small shops: Onboarding Coach, System Review, First Week Guide. Pairs with `CoWork-for-Distributors-v1.0/`.
-- **Tenexity Setup Team — HVAC & Plumbing Distributor** (multi-user) — bundles four skills for distributors deploying across 5-50 employees: Setup Company (admin), Setup User (per-employee), System Review, First Week Guide. Two-layer architecture (COMPANY + USER). Pairs with `CoWork-for-Distributors-v2.0/`.
+- **Tenexity Setup — HVAC & Plumbing Distributor** (single-user) — the solo setup plugin: Onboarding Coach, System Review, First Week Guide, Personal Assistant, Daily Briefing, Vendor Pulse, and Account Drift Detector. Pairs with `CoWork-for-Distributors/`.
+- **Tenexity Setup Team — HVAC & Plumbing Distributor** (multi-user) — for distributors deploying across 5-50 employees: Setup Company (admin), Setup User (per-employee), System Review, First Week Guide, Personal Assistant, Daily Briefing, Vendor Pulse, and Account Drift Detector. Two-layer architecture (COMPANY + USER). Pairs with `CoWork-for-Distributors/`.
 - **Inventory Optimisation Coach** — coaches distributors through dead-stock analysis, reorder-point reviews, branch-level transfer rebalancing, vendor return programs, and working-capital snapshots. ERP-agnostic; you paste exports.
 - **Rebate Reconciliation Specialist** — coaches distributors through vendor rebate program reconciliation, threshold tracking, claim drafting, and leakage identification. Vendor-agnostic; you paste program terms.
 
@@ -106,5 +106,5 @@ The marketplace metadata in this repo (this README, `.claude-plugin/marketplace.
 
 ## Version
 
-Tenexity Plugin Marketplace v0.1.0 — April 2026
+Tenexity Plugin Marketplace v0.2.0 — May 2026
 Schema based on Better Creating's CoWork OS plugins marketplace.

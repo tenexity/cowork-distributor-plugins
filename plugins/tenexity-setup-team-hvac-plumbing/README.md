@@ -1,6 +1,6 @@
 # Tenexity Setup Team — HVAC & Plumbing Distributor
 
-**The multi-user setup plugin for [CoWork for Distributors](https://tenexity.ai/distributors).** Designed for HVAC and plumbing wholesale distributors deploying CoWork across a team of 5-50 employees. Install once per machine; the four bundled skills handle company-level setup, individual setup, ongoing reviews, and guided first-week onboarding.
+**The multi-user setup plugin for [CoWork for Distributors](https://tenexity.ai/distributors).** Designed for HVAC and plumbing wholesale distributors deploying CoWork across a team of 5-50 employees. Install once per machine; the bundled skills handle company-level setup, individual setup, ongoing reviews, guided first-week onboarding, plus an always-on personal assistant, daily briefings, weekly vendor pulse, and account-drift detection.
 
 For solo distributors and single-user installs, use the **Tenexity Setup — HVAC & Plumbing Distributor** plugin instead (one-skill setup, no company layer).
 
@@ -8,7 +8,7 @@ For solo distributors and single-user installs, use the **Tenexity Setup — HVA
 
 ## What's inside
 
-Four bundled skills, each handling a distinct part of the lifecycle:
+Core setup skills, each handling a distinct part of the lifecycle (the plugin also bundles Personal Assistant, Daily Briefing, Vendor Pulse, and Account Drift Detector):
 
 ### Setup Company (skill name: `setup-company`)
 
@@ -88,7 +88,7 @@ In CoWork (Claude desktop), with the CoWork for Distributors v2 scaffold selecte
    ```
 4. Confirm the third-party safety notice (standard for non-Anthropic marketplaces)
 5. Find **Tenexity Setup Team — HVAC & Plumbing Distributor** in the list and click **+** to install
-6. Quit CoWork (Cmd+Q) and reopen if any of the four skills don't appear in `Customise → Personal Skills`
+6. Quit CoWork (Cmd+Q) and reopen if any of the skills don't appear in `Customise → Personal Skills`
 7. Back in chat, follow the first-run flow in `ABOUT ME/first-run.md`
 
 ---
@@ -103,4 +103,4 @@ In CoWork (Claude desktop), with the CoWork for Distributors v2 scaffold selecte
 
 ## Version
 
-Tenexity Setup Team — HVAC & Plumbing Distributor v1.0.0 — April 2026
+Tenexity Setup Team — HVAC & Plumbing Distributor v1.3.0 — May 2026
