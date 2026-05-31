@@ -48,17 +48,17 @@ Think of it this way: skills are tools (a calculator, a drafting template). Plug
 
 You can build your own plugins using the Specialist Sub-Agent Builder included. You can also run Tenexity's pre-built pilots (Inventory Optimisation Coach, Rebate Reconciliation Specialist, Quote Desk Assistant, Vendor QBR Prep Specialist) if you want something ERP-connected and running automatically.
 
-## The settings file — CLAUDE.md
+## The global instructions — 2-CLAUDE.md
 
-CLAUDE.md lives in CoWork's settings, not in the folder structure. It contains the global rules: how Claude uses folders, how to name files, how to behave, and a quick-reference of who you are and what you need. Think of it as the OS configuration file.
+`2-CLAUDE.md` is a file in the workspace folder. You paste its contents into CoWork's Global Instructions setting once, and from then on it acts as the global rules: how Claude uses folders, how to name files, how to behave, and a quick-reference of who you are and what you need. Think of it as the OS configuration file.
 
-Claude reads CLAUDE.md at the start of every session, before anything else. It then follows those instructions to read your ABOUT ME files, check for active projects, and prepare for whatever you need.
+Claude applies those global instructions at the start of every session, before anything else. It then follows them to read your ABOUT ME files, check for active projects, and prepare for whatever you need.
 
-CLAUDE.md is pre-customised for HVAC/plumbing distributors — most users won't need to edit it beyond a quick sanity check during onboarding.
+`2-CLAUDE.md` is pre-customised for HVAC/plumbing distributors — most users won't need to edit it beyond a quick sanity check during onboarding. If you do edit it, re-paste it into settings so the change takes effect.
 
 ## How it all connects
 
-**Session starts** → Claude reads CLAUDE.md → Claude reads all ABOUT ME files → Claude knows your company, your rules, your tools, your history.
+**Session starts** → Claude reads 2-CLAUDE.md → Claude reads all ABOUT ME files → Claude knows your company, your rules, your tools, your history.
 
 **You ask for something** → Claude checks if it matches a plugin domain → If yes, plugin activates. If no, general distributor knowledge. Either way, your ABOUT ME context is always present.
 

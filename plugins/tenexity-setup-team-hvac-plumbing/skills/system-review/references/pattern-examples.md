@@ -20,9 +20,9 @@ These are entries where the distributor corrected Claude's behaviour. When the s
 
 **What to do:**
 
-1. Check if the correction is already captured in writing-rules.md, about-me.md, or CLAUDE.md. If yes, note the rule exists but isn't being followed (the rule might be buried or the file too long).
+1. Check if the correction is already captured in writing-rules.md, about-me.md, or 2-CLAUDE.md. If yes, note the rule exists but isn't being followed (the rule might be buried or the file too long).
 2. If the correction isn't captured, draft the specific text to add to the right file.
-3. If the same correction appears 3+ times and a rule already exists, consider whether the rule needs to be more prominent (moved higher in the file, made more explicit, or added to CLAUDE.md as well).
+3. If the same correction appears 3+ times and a rule already exists, consider whether the rule needs to be more prominent (moved higher in the file, made more explicit, or added to 2-CLAUDE.md as well).
 
 ## Common task types
 
@@ -79,7 +79,7 @@ These are lessons from one project that apply broadly.
 - A workflow that worked well and could be reused (→ suggest a template or skill)
 - A vendor-specific tactic discovered in one QBR that applies to similar vendors (→ add to universal memory)
 - A mistake that cost money, to avoid in future projects (→ add as a "Lessons Learned" entry)
-- A decision framework that proved useful (→ suggest adding to CLAUDE.md or creating a skill)
+- A decision framework that proved useful (→ suggest adding to 2-CLAUDE.md or creating a skill)
 - Communication patterns that worked with specific customer segments (→ add to writing rules)
 
 **Example cross-project insight for distributors:**
