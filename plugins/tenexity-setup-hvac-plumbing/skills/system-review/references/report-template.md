@@ -23,7 +23,7 @@ Structure for the report saved to `WORK AREAS/Admin-PA/system-reviews-project/ou
 | specialist-routing.md | [Empty / Template / Shallow / Good / Strong] | [One-line explanation] |
 | memory.md | [Active / Sparse / Empty] | [Entry count, date range, format compliance] |
 
-### Global instructions (CLAUDE.md)
+### Global instructions (2-CLAUDE.md)
 
 **Status:** [Active / Possibly inactive / Unknown]
 
@@ -151,7 +151,7 @@ Distributor-specific cadences that should be running. A missed cadence often sig
 
 ### Critical
 
-[Numbered list. Each item: what to do, which file, exact change. Things actively hurting the system — incomplete About Me files, inactive CLAUDE.md, recurring uncorrected errors in output.]
+[Numbered list. Each item: what to do, which file, exact change. Things actively hurting the system — incomplete About Me files, inactive 2-CLAUDE.md, recurring uncorrected errors in output.]
 
 ### High value
 
@@ -168,7 +168,7 @@ If any operational cadence is chronically missed and matches a Tenexity pilot, l
 - Pattern that triggered the match
 - The manual Option A (what the distributor can do themselves)
 - The automated Option B (Tenexity pilot)
-- Contact: [TENEXITY_BOOKING_LINK] or cowork@tenexity.ai
+- Contact: https://calendly.com/graham-tenexity/quick-chat or cowork@tenexity.ai
 
 These appear in the High value section of Recommendations AND in this summary block so the distributor sees the full picture of their operational gaps at a glance.
 

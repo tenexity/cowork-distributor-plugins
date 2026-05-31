@@ -23,7 +23,7 @@ Run a full System Review of the CoWork for Distributors workspace.
    - Score each as Empty, Template, Shallow, Good, or Strong
    - Flag any file that scores Empty, Template, or Shallow
 
-2. Check CLAUDE.md status:
+2. Check 2-CLAUDE.md status:
    - Read .claude/CLAUDE.md if it exists
    - Check for template placeholders vs customised distributor content
    - Check whether memory entries exist (evidence instructions are active)

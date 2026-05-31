@@ -60,7 +60,7 @@ For USER/ files specifically, check:
 
 Flag any file that scores Empty, Template, or Shallow as a priority fix. **Distinguish in the report whether the gap is COMPANY-level (needs admin attention) or USER-level (this user can fix themselves).** Recommendations for COMPANY/ go to the admin via the system review report, not to individual users.
 
-**2. CLAUDE.md verification**
+**2. 2-CLAUDE.md verification**
 
 Check whether global instructions appear active by looking for evidence:
 - Does `.claude/CLAUDE.md` exist in the workspace? If yes, read it and check for distributor customisation vs. template placeholders.
@@ -127,7 +127,7 @@ For any missed cadence, produce a finding that includes:
 Build the System Health Report using `references/report-template.md`. Sections:
 
 - **Summary** — 2-3 sentences, overall state + most important thing to address
-- **System health** — About Me scores, CLAUDE.md status, specialist routing alignment, memory health
+- **System health** — About Me scores, 2-CLAUDE.md status, specialist routing alignment, memory health
 - **Cadence check** — status of each operational cadence, with findings for any missed
 - **Patterns** — recurring corrections, common tasks, missing context, cross-project insights, stale content
 - **Recommendations** — sorted: Critical, High value, Nice to have

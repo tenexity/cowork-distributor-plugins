@@ -1,6 +1,6 @@
-# Reference: CLAUDE.md customisation
+# Reference: 2-CLAUDE.md customisation
 
-The CLAUDE.md file at the root of the workspace is already pre-customised with an HVAC/plumbing distributor default. It needs to be pasted into CoWork settings to take effect. Most users won't need to edit it — the default is deliberately built to work out of the box for 80% of distributors.
+The 2-CLAUDE.md file at the root of the workspace is already pre-customised with an HVAC/plumbing distributor default. It needs to be pasted into CoWork settings to take effect. Most users won't need to edit it — the default is deliberately built to work out of the box for 80% of distributors.
 
 This reference covers the sections a user *might* want to personalise during onboarding.
 
@@ -51,4 +51,4 @@ The default list is distributor-calibrated (no invented numbers, draft-never-sen
 
 ## After any edit
 
-Tell the user: "Edit saved. You'll need to re-paste the full CLAUDE.md into CoWork settings for the change to take effect — new sessions will pick it up, but existing ones won't."
+Tell the user: "Edit saved. You'll need to re-paste the full 2-CLAUDE.md into CoWork settings for the change to take effect — new sessions will pick it up, but existing ones won't."
